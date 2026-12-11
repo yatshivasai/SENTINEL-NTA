@@ -142,6 +142,15 @@ SENTINEL NTA currently focuses on offline PCAP analysis and controlled SOC labor
 
 This project is intended for educational purposes, defensive security research and authorized laboratory environments. Only capture or analyze network traffic that you own or have permission to inspect.
 
+## ☕ Support This Project
+
+Enjoying SENTINEL NTA? Your support helps me continue building open-source cybersecurity tools and improving this project.
+
+<p align="center">
+  <a href="https://buymeacoffee.com/mokagan">
+    <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60">
+  </a>
+</p>
 ## Author
 
 **Shiva Sai**
