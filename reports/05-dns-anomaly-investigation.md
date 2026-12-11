@@ -1,6 +1,6 @@
 # SOC DNS Anomaly Investigation Report
 
-Generated: 2026-12-11T06:12:53.176692+00:00
+Generated: 2026-12-11T10:47:42.598196+00:00
 Capture: `05-dns-nxdomain.pcap`
 
 ## 1. Capture Summary

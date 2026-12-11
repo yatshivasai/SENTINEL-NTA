@@ -51,3 +51,9 @@ Thumbs.db
 *.bak
 *.backup
 backups/
+
+# Local development installers
+sentinel-nta-design-v2*.sh
+
+# Accidental temporary root file
+/d

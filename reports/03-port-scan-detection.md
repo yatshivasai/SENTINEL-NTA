@@ -1,6 +1,6 @@
 # SOC Port Scan Investigation Report
 
-Generated: 2026-12-11 06:05:27 UTC
+Generated: 2026-12-11 10:47:41 UTC
 Capture: `03-port-scan.pcap`
 
 ## 1. Capture Summary

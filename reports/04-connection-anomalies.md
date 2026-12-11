@@ -1,6 +1,6 @@
 # SOC Suspicious Network Activity Report
 
-Generated: 2026-12-11T06:06:40.838730+00:00
+Generated: 2026-12-11T10:47:41.944262+00:00
 Capture: `03-port-scan.pcap`
 
 ## Detection Results
