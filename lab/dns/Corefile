@@ -1,0 +1,5 @@
+soc.test:53 {
+    errors
+    log
+    file /etc/coredns/db.soc.test
+}

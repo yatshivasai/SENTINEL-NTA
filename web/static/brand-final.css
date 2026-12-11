@@ -1,0 +1,240 @@
+/* SENTINEL NTA — FINAL BLACK / ORANGE / WHITE VISUAL SYSTEM */
+html[data-theme="ember"], html[data-theme="ember"] body {
+  background:#F4F5F7!important;color:#171717!important;
+}
+html[data-theme="ember"] .main,
+html[data-theme="ember"] .content,
+html[data-theme="ember"] #sentinelPages,
+html[data-theme="ember"] .sentinel-page,
+html[data-theme="ember"] .sentinel-page-content {
+  background:#F4F5F7!important;color:#171717!important;
+}
+html[data-theme="ember"] .sidebar {
+  background:#111111!important;border-right:1px solid #333!important;
+}
+html[data-theme="ember"] .brand-lockup {
+  background:transparent!important;border-bottom:1px solid #373737!important;
+}
+html[data-theme="ember"] .brand-mark {
+  background:#FFFFFF!important;
+}
+html[data-theme="ember"] .brand-text b { color:#FFFFFF!important; }
+html[data-theme="ember"] .brand-text i { color:#BDBDBD!important; }
+html[data-theme="ember"] .sidebar-toggle {
+  color:#F4F4F4!important;background:#242424!important;border:1px solid #444!important;
+}
+html[data-theme="ember"] .sidebar-toggle:hover {
+  color:#FFFFFF!important;border-color:#F28C28!important;background:#30251B!important;
+}
+html[data-theme="ember"] .nav-group-heading a,
+html[data-theme="ember"] .nav-group-heading span { color:#AFAFAF!important; }
+html[data-theme="ember"] .nav-group-heading a:hover { color:#FFAD62!important; }
+html[data-theme="ember"] .nav-group-heading button { color:#C9C9C9!important; }
+html[data-theme="ember"] .nav-icon { color:#F29A4A!important; }
+html[data-theme="ember"] .nav-item { color:#D4D4D4!important;background:transparent!important; }
+html[data-theme="ember"] .nav-item:hover {
+  color:#FFFFFF!important;background:#292929!important;border-color:#484848!important;
+}
+html[data-theme="ember"] .nav-item.active {
+  color:#FFFFFF!important;background:#382719!important;border:1px solid #70451F!important;
+}
+html[data-theme="ember"] .nav-item.active::before { background:#F28C28!important; }
+html[data-theme="ember"] .nav-item.active .nav-icon { color:#FFAA57!important; }
+html[data-theme="ember"] .nav-item.active-parent { color:#FFB36F!important;background:#29221B!important; }
+html[data-theme="ember"] .topbar {
+  background:#FFFFFF!important;border-bottom:1px solid #E5E5E5!important;box-shadow:0 2px 8px #00000005!important;
+}
+html[data-theme="ember"] .breadcrumb,
+html[data-theme="ember"] .app-breadcrumb { color:#777777!important; }
+html[data-theme="ember"] .breadcrumb strong,
+html[data-theme="ember"] .app-breadcrumb strong { color:#D97706!important; }
+html[data-theme="ember"] .app-page-header { border-bottom:1px solid #E3E3E3!important; }
+html[data-theme="ember"] .app-page-header h1 { color:#171717!important;background:none!important;-webkit-text-fill-color:#171717!important; }
+html[data-theme="ember"] .app-page-header p { color:#686868!important; }
+html[data-theme="ember"] .app-action-button,
+html[data-theme="ember"] .run-button,
+html[data-theme="ember"] .secondary-button,
+html[data-theme="ember"] .packet-load-button,
+html[data-theme="ember"] .create-incident-button,
+html[data-theme="ember"] #ntaEnter {
+  color:#171717!important;background:#F28C28!important;border:1px solid #E47A16!important;
+  box-shadow:0 4px 12px #F28C2826!important;
+}
+html[data-theme="ember"] .app-action-button:hover,
+html[data-theme="ember"] .run-button:hover,
+html[data-theme="ember"] .secondary-button:hover,
+html[data-theme="ember"] .packet-load-button:hover,
+html[data-theme="ember"] .create-incident-button:hover,
+html[data-theme="ember"] #ntaEnter:hover { background:#FFA34D!important; }
+html[data-theme="ember"] .parent-link {
+  color:#A6530D!important;background:#FFF3E8!important;border-color:#F0C49B!important;
+}
+html[data-theme="ember"] .workspace-tag {
+  color:#A6530D!important;background:#FFF1E3!important;border-color:#F1C69E!important;
+}
+html[data-theme="ember"] .panel,
+html[data-theme="ember"] .metric-card,
+html[data-theme="ember"] .host-card,
+html[data-theme="ember"] .chart-box,
+html[data-theme="ember"] .report-card,
+html[data-theme="ember"] .incident-create-panel,
+html[data-theme="ember"] .incident-queue-panel,
+html[data-theme="ember"] .incident-details-panel,
+html[data-theme="ember"] .about-card,
+html[data-theme="ember"] .landing-card {
+  color:#171717!important;background:#FFFFFF!important;border:1px solid #E4E4E4!important;
+  box-shadow:0 4px 16px #1717170A!important;border-radius:11px!important;
+}
+html[data-theme="ember"] .panel:hover,
+html[data-theme="ember"] .metric-card:hover,
+html[data-theme="ember"] .host-card:hover,
+html[data-theme="ember"] .report-card:hover,
+html[data-theme="ember"] .landing-card:hover {
+  border-color:#E6A15F!important;box-shadow:0 10px 26px #17171712!important;
+}
+html[data-theme="ember"] .panel-heading h2,
+html[data-theme="ember"] .section-heading h2,
+html[data-theme="ember"] .chart-box h3,
+html[data-theme="ember"] .alert-card h3,
+html[data-theme="ember"] .incident-section-title h3,
+html[data-theme="ember"] .about-card h3,
+html[data-theme="ember"] .landing-intro h2,
+html[data-theme="ember"] .landing-card strong { color:#171717!important; }
+html[data-theme="ember"] .panel-heading p,
+html[data-theme="ember"] .section-heading p,
+html[data-theme="ember"] .chart-box>p,
+html[data-theme="ember"] .alert-card p,
+html[data-theme="ember"] .landing-card small,
+html[data-theme="ember"] .about-card p { color:#666666!important; }
+html[data-theme="ember"] .eyebrow,
+html[data-theme="ember"] .landing-kicker { color:#B65C12!important; }
+html[data-theme="ember"] .metric-card h2,
+html[data-theme="ember"] .metric-icon,
+html[data-theme="ember"] .detail-property strong,
+html[data-theme="ember"] .detail-main strong,
+html[data-theme="ember"] .packet-address,
+html[data-theme="ember"] .landing-number,
+html[data-theme="ember"] .landing-open { color:#D97706!important; }
+html[data-theme="ember"] .cyan-line,
+html[data-theme="ember"] .blue-line,
+html[data-theme="ember"] .purple-line,
+html[data-theme="ember"] .orange-line,
+html[data-theme="ember"] .red-line {
+  background:linear-gradient(90deg,#F28C28,#FFC078,transparent)!important;
+}
+html[data-theme="ember"] .topology-network,
+html[data-theme="ember"] .interactive-map {
+  background-color:#FFFFFF!important;background-image:
+  linear-gradient(#F28C280D 1px,transparent 1px),
+  linear-gradient(90deg,#F28C280D 1px,transparent 1px)!important;
+  border-color:#E6E0D8!important;
+}
+html[data-theme="ember"] .map-node {
+  color:#171717!important;background:#FFFFFF!important;border:1px solid #E5D7C8!important;
+  box-shadow:0 4px 13px #1717170A!important;
+}
+html[data-theme="ember"] .map-node:hover,
+html[data-theme="ember"] .map-node.selected { border-color:#F28C28!important;box-shadow:0 0 0 2px #F28C281A!important; }
+html[data-theme="ember"] .map-node-ip,
+html[data-theme="ember"] .map-node-role { color:#666666!important; }
+html[data-theme="ember"] .map-node-icon { color:#D97706!important;background:#FFF0E2!important; }
+html[data-theme="ember"] .connection-path,
+html[data-theme="ember"] .connection-path.blue-flow,
+html[data-theme="ember"] .connection-path.purple-flow,
+html[data-theme="ember"] .connection-path.orange-flow { stroke:#F28C28!important; }
+html[data-theme="ember"] .traffic-particle,
+html[data-theme="ember"] .blue-particle,
+html[data-theme="ember"] .purple-particle { fill:#F28C28!important;filter:drop-shadow(0 0 5px #F28C2880)!important; }
+html[data-theme="ember"] .hub-inner,
+html[data-theme="ember"] .hub-center { fill:#FFFFFF!important;stroke:#F28C28!important; }
+html[data-theme="ember"] .hub-letter { fill:#171717!important; }
+html[data-theme="ember"] .hub-caption { fill:#A6530D!important; }
+html[data-theme="ember"] .network-core { background:#FFFFFF!important;border-color:#E5CDB7!important; }
+html[data-theme="ember"] .network-core strong { color:#D97706!important; }
+html[data-theme="ember"] .network-core small { color:#666666!important; }
+html[data-theme="ember"] .analytics-track { background:#EEEEEE!important; }
+html[data-theme="ember"] .fill-cyan,
+html[data-theme="ember"] .fill-blue,
+html[data-theme="ember"] .fill-purple,
+html[data-theme="ember"] .fill-green,
+html[data-theme="ember"] .fill-orange,
+html[data-theme="ember"] .fill-red { background:linear-gradient(90deg,#E47722,#FFC078)!important; }
+html[data-theme="ember"] .analytics-label,
+html[data-theme="ember"] .analytics-label strong { color:#333333!important; }
+html[data-theme="ember"] .alert-card { background:#FFFFFF!important;border-color:#E5E5E5!important; }
+html[data-theme="ember"] .incident-mini,
+html[data-theme="ember"] .incident-facts>div,
+html[data-theme="ember"] .incident-description,
+html[data-theme="ember"] .packet-controls,
+html[data-theme="ember"] .packet-summary,
+html[data-theme="ember"] .packet-table-wrap,
+html[data-theme="ember"] .workspace-landing { background:#FFFFFF!important;border-color:#E5E5E5!important; }
+html[data-theme="ember"] .incident-mini strong { color:#D97706!important; }
+html[data-theme="ember"] .incident-input,
+html[data-theme="ember"] .packet-control select,
+html[data-theme="ember"] .search-row,
+html[data-theme="ember"] .help-search-wrap { color:#171717!important;background:#FFFFFF!important;border-color:#DADADA!important; }
+html[data-theme="ember"] .incident-label,
+html[data-theme="ember"] .packet-control label { color:#666666!important; }
+html[data-theme="ember"] .incident-facts span,
+html[data-theme="ember"] .incident-facts strong,
+html[data-theme="ember"] .incident-description p,
+html[data-theme="ember"] .timeline-content p,
+html[data-theme="ember"] .timeline-content strong { color:#333333!important; }
+html[data-theme="ember"] .incident-section-icon,
+html[data-theme="ember"] .help-hero-mark,
+html[data-theme="ember"] .help-card-icon { color:#B65C12!important;background:#FFF0E2!important;border-color:#F1C69E!important; }
+html[data-theme="ember"] .incident-queue-card { color:#171717!important;background:#FAFAFA!important;border-color:#E3E3E3!important; }
+html[data-theme="ember"] .incident-queue-card.selected,
+html[data-theme="ember"] .incident-queue-card:hover { background:#FFF3E8!important;border-color:#F28C28!important; }
+html[data-theme="ember"] .timeline-dot { background:#F28C28!important;box-shadow:0 0 0 3px #FFF0E2!important; }
+html[data-theme="ember"] .packet-table th { color:#333333!important;background:#F5F5F5!important; }
+html[data-theme="ember"] .packet-table td { color:#444444!important; }
+html[data-theme="ember"] .packet-row:hover { background:#FFF7EF!important; }
+html[data-theme="ember"] .packet-row.selected-packet { background:#FFF0E2!important;outline-color:#F28C2880!important; }
+html[data-theme="ember"] .protocol-badge,
+html[data-theme="ember"] .protocol-badge.http,
+html[data-theme="ember"] .protocol-badge.dns,
+html[data-theme="ember"] .protocol-badge.tcp,
+html[data-theme="ember"] .protocol-badge.udp { color:#A6530D!important;background:#FFF0E2!important; }
+html[data-theme="ember"] .about-hero {
+  color:#FFFFFF!important;background:linear-gradient(125deg,#111111,#29221B)!important;border-color:#55402D!important;
+}
+html[data-theme="ember"] .about-hero::before { background:#FFFFFF!important; }
+html[data-theme="ember"] .about-hero h2 { color:#FFFFFF!important; }
+html[data-theme="ember"] .about-hero h2 span { color:#FF9A3D!important; }
+html[data-theme="ember"] .about-hero p,
+html[data-theme="ember"] .about-hero .about-version { color:#E0E0E0!important; }
+html[data-theme="ember"] .about-card h3 { color:#171717!important; }
+html[data-theme="ember"] .about-feature { color:#444444!important;border-color:#EEEEEE!important; }
+html[data-theme="ember"] .technology-tags span { color:#A6530D!important;background:#FFF4EA!important;border-color:#F1D0B0!important; }
+html[data-theme="ember"] .help-hero { background:#FFF3E8!important;border-color:#F1C69E!important; }
+html[data-theme="ember"] .help-hero h2,
+html[data-theme="ember"] .help-card h3,
+html[data-theme="ember"] .help-article h2 { color:#171717!important; }
+html[data-theme="ember"] .help-hero p,
+html[data-theme="ember"] .help-card p,
+html[data-theme="ember"] .help-article p,
+html[data-theme="ember"] .help-article li { color:#555555!important; }
+html[data-theme="ember"] .help-card { background:#FFFFFF!important;border:1px solid #E5E5E5!important; }
+html[data-theme="ember"] .help-card button,
+html[data-theme="ember"] .help-back { color:#A6530D!important;background:#FFFFFF!important;border-color:#E4C4A7!important; }
+html[data-theme="ember"] .tag { color:#A6530D!important;background:#FFF3E8!important;border-color:#F0C49B!important; }
+html[data-theme="ember"] .app-footer { color:#777777!important;border-color:#E5E5E5!important; }
+html[data-theme="ember"] .sentinel-floating-dock { background:#FFFFFFF2!important;border-color:#E3E3E3!important;box-shadow:0 8px 25px #00000018!important; }
+html[data-theme="ember"] .sentinel-floating-dock button { color:#222222!important;background:#FFFFFF!important;border-color:#DDDDDD!important; }
+html[data-theme="ember"] .sentinel-floating-dock button:first-child { color:#171717!important;background:#F28C28!important;border-color:#E47A16!important; }
+html[data-theme="ember"] .sentinel-toast { color:#171717!important;background:#FFFFFF!important;border-color:#E2E2E2!important;border-left:3px solid #F28C28!important; }
+html[data-theme="ember"] #ntaSplash { background:#111111!important;background-image:radial-gradient(60% 50% at 50% 0,#F28C2830,transparent 70%)!important; }
+html[data-theme="ember"] .nta-splash-logo { background:#FFFFFF!important; }
+html[data-theme="ember"] .nta-splash-rule { background:#F28C28!important; }
+html[data-theme="ember"] .nta-splash-card p,
+html[data-theme="ember"] .nta-splash-status,
+html[data-theme="ember"] .nta-splash-card small { color:#E4E4E4!important; }
+html[data-theme="ember"] .nta-splash-status span { background:#F28C28!important; }
+html[data-theme="ember"] .nav-item:focus-visible,
+html[data-theme="ember"] button:focus-visible,
+html[data-theme="ember"] a:focus-visible { outline:2px solid #F28C28!important;outline-offset:3px!important; }
+html[data-theme="ember"] .lab-health,
+html[data-theme="ember"] #lab-health,
+html[data-theme="ember"] .lab-health-panel { display:none!important; }

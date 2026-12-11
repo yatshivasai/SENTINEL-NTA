@@ -1,0 +1,16 @@
+$ORIGIN soc.test.
+$TTL 60
+
+@ IN SOA ns.soc.test. hostmaster.soc.test. (
+    2026121101
+    3600
+    600
+    86400
+    60
+)
+
+@ IN NS ns.soc.test.
+
+ns          IN A 172.30.50.53
+web         IN A 172.30.50.20
+soc-server  IN A 172.30.50.20

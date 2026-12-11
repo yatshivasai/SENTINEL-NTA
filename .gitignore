@@ -1,0 +1,53 @@
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Node and build files
+node_modules/
+dist/
+build/
+
+# Backups and temporary files
+backups/
+*.bak
+*.backup
+*.log
+
+# Secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Private runtime data
+data/*
+!data/.gitkeep
+*.sqlite
+*.sqlite3
+*.db
+
+# Raw packet captures - publish only reviewed demo samples
+*.pcap
+*.pcapng
+
+# System files
+.DS_Store
+Thumbs.db
+
+# Local backup and development versions
+*.cleanup-backup
+*.before-lab-removal
+*.v2
+*.bak
+*.backup
+backups/

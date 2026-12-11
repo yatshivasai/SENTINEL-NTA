@@ -1,0 +1,144 @@
+
+/* SENTINEL NTA — Definitive identity correction */
+
+.brand-lockup {
+    display: block !important;
+    width: 100% !important;
+    padding: 6px 3px 17px !important;
+    margin-bottom: 24px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--side-line, #34435a) !important;
+    box-shadow: none !important;
+}
+
+.brand-link {
+    display: flex !important;
+    width: 100% !important;
+    align-items: center !important;
+    gap: 10px !important;
+    text-decoration: none !important;
+    min-width: 0 !important;
+}
+
+.brand-logo-box {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 43px !important;
+    width: 43px !important;
+    height: 46px !important;
+    padding: 3px !important;
+    background: #ffffff !important;
+    border: 1px solid #e4e8ec !important;
+    border-radius: 8px !important;
+}
+
+.brand-sidebar-logo {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    object-fit: contain !important;
+    object-position: center !important;
+}
+
+.brand-text {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+
+.brand-text b {
+    color: #ffffff !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    letter-spacing: 1px !important;
+    white-space: nowrap !important;
+}
+
+.brand-text b em {
+    color: #f5a45d !important;
+    font-style: normal !important;
+}
+
+.brand-text i {
+    color: #aab6c5 !important;
+    font-size: 7px !important;
+    font-style: normal !important;
+    letter-spacing: .8px !important;
+    white-space: nowrap !important;
+}
+
+/* Collapsed sidebar: retain whale icon, hide text. */
+
+body.sidebar-collapsed .brand-link {
+    justify-content: center !important;
+}
+
+body.sidebar-collapsed .brand-text {
+    display: none !important;
+}
+
+body.sidebar-collapsed .brand-logo-box {
+    flex-basis: 43px !important;
+    width: 43px !important;
+    height: 46px !important;
+}
+
+/* ABOUT: full wordmark without cropping. */
+
+#page-about .about-hero,
+.sentinel-about-hero-fixed {
+    min-height: 0 !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 30px !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #e4e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 18px rgba(20, 30, 40, .05) !important;
+}
+
+#page-about .about-hero::before,
+#page-about .about-hero::after,
+.sentinel-about-hero-fixed::before,
+.sentinel-about-hero-fixed::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+}
+
+#page-about .about-hero .about-hero-logo {
+    display: block !important;
+    width: 100% !important;
+    max-width: 720px !important;
+    max-height: 240px !important;
+    height: auto !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 0 25px !important;
+    background: transparent !important;
+}
+
+#page-about .about-hero h2 {
+    color: #17202a !important;
+    font-size: 30px !important;
+}
+
+#page-about .about-hero p {
+    color: #596575 !important;
+    line-height: 1.8 !important;
+}
+
+@media (max-width: 600px) {
+    #page-about .about-hero {
+        padding: 17px !important;
+    }
+
+    #page-about .about-hero .about-hero-logo {
+        max-height: 150px !important;
+    }
+}
+

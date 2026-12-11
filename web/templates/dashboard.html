@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SENTINEL NTA | Network Traffic Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='dashboard.css') }}">
+<meta name="theme-color" content="#106EBE">
+<link rel="stylesheet" href="{{ url_for('static', filename='ui-refresh.css') }}?v=2">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link rel="icon" type="image/png" href="{{ url_for('static', filename='icons/favicon.png') }}">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<script src="{{ url_for('static', filename='theme-switcher.js') }}?v=2"></script>
+<link rel="stylesheet" href="{{ url_for('static', filename='brand-theme.css') }}?v=design-v2">
+<link rel="stylesheet" href="{{ url_for('static', filename='brand-final.css') }}?v=ember-final">
+
+<link rel="stylesheet" href="{{ url_for('static', filename='final-graphite.css') }}?v=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='final-visual-fix.css') }}?v=1">
+<link rel="stylesheet" href="{{ url_for('static', filename='identity-fix.css') }}?v=4">
+
+<style id="sentinel-logo-final-v5">
+
+/* SIDEBAR ORCA BRANDING */
+
+.sidebar .brand-mark-box {
+    display: grid !important;
+    place-items: center !important;
+    flex: 0 0 46px !important;
+    width: 46px !important;
+    height: 46px !important;
+    padding: 3px !important;
+    background: #ffffff !important;
+    border: 1px solid #e3e5e8 !important;
+    border-radius: 9px !important;
+    overflow: hidden !important;
+}
+
+.sidebar img.brand-sidebar-logo {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    object-fit: contain !important;
+    object-position: center !important;
+    opacity: 1 !important;
+}
+
+.sidebar .brand-mark {
+    display: none !important;
+}
+
+/* COLLAPSED SIDEBAR */
+
+body.sidebar-collapsed .brand-mark-box {
+    flex-basis: 46px !important;
+}
+
+/* ABOUT HERO: REMOVE OVERSIZED BACKGROUND */
+
+#page-about .about-hero {
+    position: relative !important;
+    min-height: 0 !important;
+    height: auto !important;
+    padding: 30px !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    background-image: none !important;
+    border: 1px solid #e5e7eb !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 18px rgba(0,0,0,.045) !important;
+}
+
+#page-about .about-hero::before,
+#page-about .about-hero::after {
+    display: none !important;
+    content: none !important;
+    background: none !important;
+}
+
+/* FULL LOGO: NATURAL ASPECT RATIO */
+
+#page-about .about-hero img.about-hero-logo {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: 680px !important;
+    height: auto !important;
+    max-height: 220px !important;
+    object-fit: contain !important;
+    object-position: left center !important;
+    margin: 0 0 25px !important;
+    padding: 0 !important;
+    background: transparent !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    mask: none !important;
+    -webkit-mask: none !important;
+}
+
+/* ABOUT TEXT */
+
+#page-about .about-hero h2 {
+    color: #171717 !important;
+}
+
+#page-about .about-hero h2 span {
+    color: #D97724 !important;
+}
+
+#page-about .about-hero p {
+    color: #555555 !important;
+}
+
+@media(max-width:600px) {
+    #page-about .about-hero {
+        padding: 18px !important;
+    }
+
+    #page-about .about-hero img.about-hero-logo {
+        max-height: 150px !important;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <aside class="sidebar">
+
+        <div class="brand brand-lockup" data-brand="v2"><a class="brand-link" href="#overview" data-route="overview" aria-label="SENTINEL NTA Home">
+<span class="brand-mark-box">
+    <img class="brand-sidebar-logo"
+         src="/static/icons/sentinel-nta-mark.png?v=5"
+         alt="SENTINEL orca">
+</span>
+<span class="brand-text"><b>SENTINEL</b><i>NTA &middot; Network Traffic Analyzer</i></span></a></div>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a class="nav-item active" href="#overview">▦ Overview</a>
+            <a class="nav-item" href="#lab">⌘ Network Lab</a>
+<a class="nav-item" href="#packet-explorer">⌁ Packet Explorer</a>
+<a class="nav-item" href="#topology">⌁ Topology</a>
+<a class="nav-item" href="#analytics">▥ Analytics</a>
+<a class="nav-item" href="#alert-center">◈ Alert Center</a>
+<a class="nav-item" href="#incident-workspace">◈ Incident Workspace</a>
+            <a class="nav-item" href="#detections">◈ Detections</a>
+            <a class="nav-item" href="#captures">▤ PCAP Evidence</a>
+            <a class="nav-item" href="#reports">▧ Reports</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="connection-card">
+                <span class="status-dot"></span>
+                <div>
+                    <strong>LAB ENVIRONMENT</strong>
+                    <small>Isolated network</small>
+                </div>
+            </div>
+
+            <div class="version">SENTINEL NTA v1.0.0</div>
+        </div>
+
+    </aside>
+
+
+    <main class="main">
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                <span>WORKSPACE</span>
+                <b>/</b>
+                <strong>Security Overview</strong>
+            </div>
+
+            <div class="top-actions">
+                <div class="live-status">
+                    <span class="status-dot"></span>
+                    LAB ONLINE
+                </div>
+
+                <div class="avatar">SOC</div>
+            </div>
+
+        </header>
+
+
+        <section id="overview" class="content">
+
+            <div class="welcome">
+
+                <div>
+                    <div class="eyebrow">
+                        NETWORK THREAT ANALYSIS / INVESTIGATION
+                    </div>
+
+                    <h1>Security Overview<span>.</span></h1>
+
+                    <p>
+                        Monitor network activity, investigate packet captures
+                        and identify suspicious behaviour.
+                    </p>
+                </div>
+
+                <button class="run-button" id="runButton"
+                        onclick="runAnalysis()">
+                    <span>▶</span> RUN ALL ANALYSIS
+                </button>
+
+            </div>
+
+
+            <div class="metrics">
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>PCAP EVIDENCE</span>
+                        <span class="metric-icon cyan">▤</span>
+                    </div>
+                    <h2 id="pcaps">--</h2>
+                    <small>Captured evidence files</small>
+                    <div class="metric-line cyan-line"></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>HTTP REQUESTS</span>
+                        <span class="metric-icon blue">⇄</span>
+                    </div>
+                    <h2 id="http">--</h2>
+                    <small>Requests analyzed</small>
+                    <div class="metric-line blue-line"></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>DNS QUERIES</span>
+                        <span class="metric-icon purple">◎</span>
+                    </div>
+                    <h2 id="dns">--</h2>
+                    <small>Queries analyzed</small>
+                    <div class="metric-line purple-line"></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>PORTS SCANNED</span>
+                        <span class="metric-icon orange">⌁</span>
+                    </div>
+                    <h2 id="ports">--</h2>
+                    <small>Unique destination ports</small>
+                    <div class="metric-line orange-line"></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-top">
+                        <span>DETECTION INDICATORS</span>
+                        <span class="metric-icon red">◈</span>
+                    </div>
+                    <h2 id="detections">--</h2>
+                    <small>Rules triggered in reports</small>
+                    <div class="metric-line red-line"></div>
+                </div>
+
+            </div>
+
+
+            <div class="section-heading" id="lab">
+                <div>
+                    <h2>Network Infrastructure</h2>
+                    <p>Your isolated SOC investigation environment</p>
+                </div>
+                <span class="tag">DOCKER BRIDGE</span>
+            </div>
+
+
+            <div class="infrastructure">
+
+                <div class="host-card">
+                    <div class="host-icon cyan">C</div>
+                    <div class="host-info">
+                        <strong>SOC-CLIENT</strong>
+                        <span>172.30.50.10</span>
+                        <small>Network Client</small>
+                    </div>
+                    <span class="host-online">ONLINE</span>
+                </div>
+
+                <div class="host-card">
+                    <div class="host-icon green">W</div>
+                    <div class="host-info">
+                        <strong>SOC-SERVER</strong>
+                        <span>172.30.50.20</span>
+                        <small>Nginx / HTTP</small>
+                    </div>
+                    <span class="host-online">ONLINE</span>
+                </div>
+
+                <div class="host-card">
+                    <div class="host-icon purple">D</div>
+                    <div class="host-info">
+                        <strong>SOC-DNS</strong>
+                        <span>172.30.50.53</span>
+                        <small>CoreDNS</small>
+                    </div>
+                    <span class="host-online">ONLINE</span>
+                </div>
+
+                <div class="host-card">
+                    <div class="host-icon orange">S</div>
+                    <div class="host-info">
+                        <strong>SOC-SCANNER</strong>
+                        <span>172.30.50.30</span>
+                        <small>On-demand scanner</small>
+                    </div>
+                    <span class="host-idle">ON-DEMAND</span>
+                </div>
+
+            </div>
+
+
+            
+<section class="panel upgrade-panel" id="topology">
+    <div class="panel-heading">
+        <div>
+            <div class="eyebrow">LIVE INFRASTRUCTURE VIEW</div>
+            <h2>Network Topology</h2>
+            <p>Docker lab endpoints and their current container status</p>
+        </div>
+        <button class="refresh-button" onclick="loadEnhancements()">↻ REFRESH</button>
+    </div>
+    <div class="topology-network">
+        <div id="topologyNodes" class="topology-nodes">
+            <div class="empty-state">Loading network infrastructure...</div>
+        </div>
+        <div class="network-core">
+            <span class="core-pulse"></span>
+            <strong>SOC-LAB-NET</strong>
+            <small>172.30.50.0/24 · INTERNAL NETWORK</small>
+        </div>
+    </div>
+    <div class="topology-footer">
+        <span><i class="legend-green"></i> Container running</span>
+        <span><i class="legend-gray"></i> Offline / on-demand</span>
+        <span id="networkIsolation">Checking network isolation...</span>
+    </div>
+</section>
+
+<section class="panel upgrade-panel" id="analytics">
+    <div class="panel-heading">
+        <div>
+            <div class="eyebrow">CAPTURE-BASED TELEMETRY</div>
+            <h2>Traffic Analytics</h2>
+            <p>Activity extracted from the available PCAP investigations</p>
+        </div>
+        <span class="tag">OFFLINE ANALYSIS</span>
+    </div>
+    <div class="analytics-grid">
+        <div class="chart-box">
+            <h3>Protocol Activity</h3>
+            <p>Recorded requests and responses</p>
+            <div id="protocolChart" class="bar-chart"></div>
+        </div>
+        <div class="chart-box">
+            <h3>Security Event Distribution</h3>
+            <p>Events observed in investigation captures</p>
+            <div id="securityChart" class="bar-chart"></div>
+        </div>
+    </div>
+</section>
+
+<section class="panel upgrade-panel" id="alert-center">
+    <div class="panel-heading">
+        <div>
+            <div class="eyebrow">DETECTION INTELLIGENCE</div>
+            <h2>Security Alert Center</h2>
+            <p>Rule-based findings from the investigation reports</p>
+        </div>
+        <span class="tag">ANALYST REVIEW REQUIRED</span>
+    </div>
+    <div id="alertCards" class="alert-grid">
+        <div class="empty-state">Loading detection results...</div>
+    </div>
+</section>
+
+<div class="two-columns">
+
+                <section class="panel" id="detections">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Detection Intelligence</h2>
+                            <p>Indicators identified by analysis engines</p>
+                        </div>
+                        <span class="tag">RULE ENGINE</span>
+                    </div>
+
+                    <div id="indicatorList" class="indicator-list">
+                        <div class="empty-state">
+                            Run analysis to load detection indicators.
+                        </div>
+                    </div>
+
+                </section>
+
+
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Analysis Control</h2>
+                            <p>Execute all investigation modules</p>
+                        </div>
+                        <span class="tag">AUTOMATION</span>
+                    </div>
+
+                    <div class="control-content">
+
+                        <div class="control-symbol">⌘</div>
+
+                        <h3>Unified Investigation</h3>
+
+                        <p>
+                            Run HTTP, DNS, port scanning and connection
+                            anomaly analysis from one interface.
+                        </p>
+
+                        <button class="secondary-button"
+                                onclick="runAnalysis()">
+                            EXECUTE INVESTIGATION
+                        </button>
+
+                        <div id="runStatus" class="run-status">
+                            Ready for analysis
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+
+            
+
+<section class="panel incident-workspace" id="incident-workspace">
+
+    <div class="panel-heading">
+        <div>
+            <div class="eyebrow">SECURITY OPERATIONS / CASE MANAGEMENT</div>
+            <h2>Incident Investigation Workspace</h2>
+            <p>Create cases, attach evidence and document investigation findings</p>
+        </div>
+        <span class="tag">CASE MANAGEMENT</span>
+    </div>
+
+    <div class="incident-overview">
+        <div class="incident-mini">
+            <span>TOTAL INCIDENTS</span>
+            <strong id="incidentTotal">0</strong>
+        </div>
+        <div class="incident-mini">
+            <span>OPEN CASES</span>
+            <strong id="incidentOpen">0</strong>
+        </div>
+        <div class="incident-mini">
+            <span>HIGH / CRITICAL</span>
+            <strong id="incidentCritical">0</strong>
+        </div>
+        <div class="incident-mini">
+            <span>RESOLVED</span>
+            <strong id="incidentResolved">0</strong>
+        </div>
+    </div>
+
+    <div class="incident-layout">
+
+        <div class="incident-create-panel">
+
+            <div class="incident-section-title">
+                <span class="incident-section-icon">＋</span>
+                <div>
+                    <h3>Create Investigation</h3>
+                    <p>Open a new security incident case</p>
+                </div>
+            </div>
+
+            <form id="incidentForm">
+
+                <label class="incident-label" for="incidentTitle">
+                    INCIDENT TITLE
+                </label>
+
+                <input
+                    id="incidentTitle"
+                    name="title"
+                    class="incident-input"
+                    placeholder="e.g. Suspicious TCP port scanning"
+                    maxlength="120"
+                    minlength="4"
+                    required
+                >
+
+                <div class="incident-form-row">
+
+                    <div>
+                        <label class="incident-label" for="incidentSeverity">
+                            SEVERITY
+                        </label>
+
+                        <select id="incidentSeverity"
+                                name="severity"
+                                class="incident-input">
+                            <option>Low</option>
+                            <option selected>Medium</option>
+                            <option>High</option>
+                            <option>Critical</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="incident-label" for="incidentEvidence">
+                            PCAP EVIDENCE
+                        </label>
+
+                        <select id="incidentEvidence"
+                                name="evidence"
+                                class="incident-input">
+                            <option value="">No attachment</option>
+                        </select>
+                    </div>
+
+                </div>
+
+                <div class="incident-form-row">
+
+                    <div>
+                        <label class="incident-label" for="incidentSource">
+                            SOURCE IP
+                        </label>
+
+                        <input
+                            id="incidentSource"
+                            name="source_ip"
+                            class="incident-input"
+                            placeholder="172.30.50.30"
+                            maxlength="64"
+                        >
+                    </div>
+
+                    <div>
+                        <label class="incident-label" for="incidentTarget">
+                            DESTINATION IP
+                        </label>
+
+                        <input
+                            id="incidentTarget"
+                            name="destination_ip"
+                            class="incident-input"
+                            placeholder="172.30.50.20"
+                            maxlength="64"
+                        >
+                    </div>
+
+                </div>
+
+                <label class="incident-label" for="incidentDescription">
+                    INCIDENT DESCRIPTION
+                </label>
+
+                <textarea
+                    id="incidentDescription"
+                    name="description"
+                    class="incident-input incident-textarea"
+                    maxlength="2000"
+                    placeholder="Describe the observed activity, detection and initial findings..."
+                ></textarea>
+
+                <button type="submit" class="create-incident-button">
+                    CREATE INVESTIGATION CASE →
+                </button>
+
+                <div id="incidentFormStatus" class="incident-form-status">
+                    Cases are stored locally on your SOC lab.
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <div class="incident-queue-panel">
+
+            <div class="incident-section-title">
+                <span class="incident-section-icon">▤</span>
+                <div>
+                    <h3>Investigation Queue</h3>
+                    <p>Review and manage security incidents</p>
+                </div>
+            </div>
+
+            <input
+                type="search"
+                id="incidentSearch"
+                class="incident-input"
+                placeholder="Search by incident, IP or status..."
+            >
+
+            <div class="incident-queue" id="incidentQueue">
+                <div class="empty-state">
+                    No incidents created yet.
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="incident-details-panel" id="incidentDetails">
+
+        <div class="incident-detail-empty">
+            <div class="detail-empty-icon">◈</div>
+            <h3>Select an investigation</h3>
+            <p>Choose a case from the investigation queue to review its evidence and update its status.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="panel packet-explorer" id="packet-explorer">
+
+    <div class="panel-heading">
+        <div>
+            <div class="eyebrow">DEEP PACKET INSPECTION</div>
+            <h2>Packet Explorer</h2>
+            <p>Inspect individual packets from your captured network traffic</p>
+        </div>
+
+        <span class="tag">PCAP ANALYZER</span>
+    </div>
+
+    <div class="packet-controls">
+
+        <div class="packet-control">
+            <label for="packetCapture">CAPTURE FILE</label>
+            <select id="packetCapture">
+                <option value="">Loading captures...</option>
+            </select>
+        </div>
+
+        <div class="packet-control">
+            <label for="packetFilter">PROTOCOL FILTER</label>
+            <select id="packetFilter">
+                <option value="all">All packets</option>
+                <option value="http">HTTP</option>
+                <option value="dns">DNS</option>
+                <option value="tcp">TCP</option>
+                <option value="syn">TCP SYN attempts</option>
+                <option value="nxdomain">DNS NXDOMAIN</option>
+            </select>
+        </div>
+
+        <button class="packet-load-button" id="loadPackets">
+            INSPECT PACKETS
+        </button>
+
+    </div>
+
+    <div class="packet-summary" id="packetSummary">
+        Select a capture to begin packet inspection.
+    </div>
+
+    <div class="table-wrap packet-table-wrap">
+        <table class="packet-table">
+            <thead>
+                <tr>
+                    <th>NO.</th>
+                    <th>TIME</th>
+                    <th>PROTOCOL</th>
+                    <th>SOURCE</th>
+                    <th>DESTINATION</th>
+                    <th>LENGTH</th>
+                    <th>INFORMATION</th>
+                </tr>
+            </thead>
+
+            <tbody id="packetTable">
+                <tr>
+                    <td colspan="7">
+                        Select a PCAP file and inspect packets.
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="packet-footer">
+        <span id="packetCount">0 packets displayed</span>
+        <span>Analysis powered by TShark</span>
+    </div>
+
+</section>
+
+<section class="panel inventory" id="captures">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>PCAP Evidence Inventory</h2>
+                        <p>Captured network traffic files</p>
+                    </div>
+                    <span class="tag">EVIDENCE STORE</span>
+                </div>
+
+                <div class="search-row"><span>⌕</span><input id="captureSearch" type="search" placeholder="Search PCAP evidence..."></div>
+<div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>CAPTURE FILE</th>
+                                <th>TYPE</th>
+                                <th>SIZE</th>
+                                <th>MODIFIED</th>
+                                <th>STATUS</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="captureTable">
+                            <tr>
+                                <td colspan="5">Loading evidence...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+
+            <section class="panel inventory" id="reports">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Investigation Reports</h2>
+                        <p>Generated security analysis documentation</p>
+                    </div>
+                    <span class="tag">MARKDOWN</span>
+                </div>
+
+                <div class="search-row"><span>⌕</span><input id="reportSearch" type="search" placeholder="Search investigation reports..."></div>
+<div class="report-grid" id="reportGrid">
+                    <div class="empty-state">Loading reports...</div>
+                </div>
+
+            </section>
+
+
+            <section class="panel console-panel">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Execution Console</h2>
+                        <p>Analysis engine output</p>
+                    </div>
+                    <span class="console-dot">● SYSTEM OUTPUT</span>
+                </div>
+
+                <pre id="consoleOutput">SENTINEL initialized.
+Waiting for investigation command...</pre>
+
+            </section>
+
+
+            <footer>
+                <span>SENTINEL NTA | NETWORK SECURITY</span>
+                <span>LOCAL LAB ENVIRONMENT · v1.0.0</span>
+            </footer>
+
+        </section>
+
+    </main>
+
+</div>
+
+
+<div id="reportModal" class="modal">
+    <div class="modal-card">
+
+        <div class="modal-heading">
+            <div>
+                <span class="eyebrow">INVESTIGATION DOCUMENT</span>
+                <h2 id="modalTitle">Report</h2>
+            </div>
+
+            <div class="modal-actions"><button id="pdfExportButton" onclick="printReport()" class="export-button">↓ EXPORT PDF</button><button onclick="closeReport()" class="close-button">×</button></div>
+        </div>
+
+        <pre id="modalContent"></pre>
+
+    </div>
+</div>
+
+
+<script>
+
+const $ = id => document.getElementById(id);
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, c => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#039;"
+    })[c]);
+}
+
+
+async function loadDashboard() {
+
+    try {
+
+        const response = await fetch("/api/status");
+        const data = await response.json();
+
+        const metrics = data.metrics;
+
+        $("pcaps").textContent = metrics.pcaps;
+        $("http").textContent = metrics.http;
+        $("dns").textContent = metrics.dns;
+        $("ports").textContent = metrics.scan_ports;
+        $("detections").textContent = metrics.detections;
+
+        renderCaptures(data.captures);
+        renderReports(data.reports);
+        renderIndicators(data.indicators);
+
+        if (data.run.output) {
+            $("consoleOutput").textContent = data.run.output;
+        }
+
+        if (data.run.last_run) {
+            $("runStatus").textContent =
+                "Last executed: " + data.run.last_run;
+        }
+
+    } catch (error) {
+
+        $("runStatus").textContent =
+            "Dashboard connection error: " + error.message;
+    }
+}
+
+
+function renderCaptures(captures) {
+
+    const tbody = $("captureTable");
+
+    if (!captures.length) {
+        tbody.innerHTML =
+            '<tr><td colspan="5">No PCAP files found.</td></tr>';
+        return;
+    }
+
+    tbody.innerHTML = captures.map(file => {
+
+        const kb = (file.size / 1024).toFixed(1);
+
+        return `
+            <tr>
+                <td class="filename">▤ ${escapeHTML(file.name)}</td>
+                <td>PCAP / PCAPNG</td>
+                <td>${kb} KB</td>
+                <td>${escapeHTML(file.modified)}</td>
+                <td><span class="evidence-status">AVAILABLE</span></td>
+            </tr>
+        `;
+
+    }).join("");
+}
+
+
+function renderReports(reports) {
+
+    const grid = $("reportGrid");
+
+    if (!reports.length) {
+        grid.innerHTML =
+            '<div class="empty-state">No reports generated yet.</div>';
+        return;
+    }
+
+    grid.innerHTML = reports.map(report => `
+
+        <div class="report-card">
+
+            <div class="report-icon">▧</div>
+
+            <div class="report-details">
+                <strong>${escapeHTML(report.name)}</strong>
+                <small>${(report.size / 1024).toFixed(1)} KB · ${escapeHTML(report.modified)}</small>
+            </div>
+
+            <button class="view-button"
+                data-report="${escapeHTML(report.name)}">
+                VIEW ↗
+            </button>
+
+        </div>
+
+    `).join("");
+
+    grid.querySelectorAll("[data-report]").forEach(button => {
+        button.addEventListener("click", () => {
+            viewReport(button.dataset.report);
+        });
+    });
+}
+
+
+function renderIndicators(indicators) {
+
+    const container = $("indicatorList");
+
+    if (!indicators.length) {
+        container.innerHTML =
+            '<div class="empty-state">No saved detection indicators. Run analysis first.</div>';
+        return;
+    }
+
+    container.innerHTML = indicators.map(item => `
+
+        <div class="indicator">
+            <span class="indicator-dot"></span>
+            <div>
+                <strong>${escapeHTML(item.replaceAll("_", " "))}</strong>
+                <small>Detection rule triggered</small>
+            </div>
+            <span class="indicator-label">DETECTED</span>
+        </div>
+
+    `).join("");
+}
+
+
+async function runAnalysis() {
+
+    const button = $("runButton");
+
+    button.disabled = true;
+    button.innerHTML = "◌ ANALYZING...";
+
+    $("runStatus").textContent = "Investigation running...";
+    $("consoleOutput").textContent =
+        "Starting unified SOC analysis...\nPlease wait.";
+
+    try {
+
+        const response = await fetch("/api/run", {
+            method: "POST"
+        });
+
+        const result = await response.json();
+
+        $("consoleOutput").textContent =
+            result.output || result.error || "No output.";
+
+        $("runStatus").textContent = result.success
+            ? "✓ Investigation completed successfully"
+            : "✕ Investigation failed";
+
+        await loadDashboard();
+
+    } catch (error) {
+
+        $("runStatus").textContent = error.message;
+
+    } finally {
+
+        button.disabled = false;
+        button.innerHTML = "<span>▶</span> RUN ALL ANALYSIS";
+    }
+}
+
+
+async function viewReport(name) {
+
+    try {
+
+        const response = await fetch(
+            "/api/report/" + encodeURIComponent(name)
+        );
+
+        if (!response.ok) throw new Error("Report unavailable.");
+
+        const content = await response.text();
+
+        $("modalTitle").textContent = name;
+        $("modalContent").textContent = content;
+
+        $("reportModal").classList.add("show");
+
+    } catch (error) {
+
+        alert(error.message);
+    }
+}
+
+
+function closeReport() {
+    $("reportModal").classList.remove("show");
+}
+
+
+$("reportModal").addEventListener("click", event => {
+    if (event.target.id === "reportModal") closeReport();
+});
+
+
+loadDashboard();
+
+</script>
+
+<script src="{{ url_for('static', filename='enhancements.js') }}"></script>
+
+<script src="{{ url_for('static', filename='app-shell.js') }}?v=bright-network-1"></script>
+<script src="{{ url_for('static', filename='ui-refresh.js') }}?v=2"></script>
+
+<script src="{{ url_for('static', filename='help-centre.js') }}?v=2"></script>
+<script src="{{ url_for('static', filename='overview-cleanup.js') }}?v=2"></script>
+
+
+<script src="{{ url_for('static', filename='startup.js') }}?v=3"></script>
+<script src="{{ url_for('static', filename='final-cleanup.js') }}?v=3"></script>
+
+<script src="{{ url_for('static', filename='final-graphite.js') }}?v=1"></script>
+<script src="{{ url_for('static', filename='final-lab-health-fix.js') }}?v=1"></script>
+
+<script src="{{ url_for('static', filename='remove-lab-health.js') }}?v=final1"></script>
+
+<script src="{{ url_for('static', filename='identity-fix.js') }}?v=4"></script>
+</body>
+</html>

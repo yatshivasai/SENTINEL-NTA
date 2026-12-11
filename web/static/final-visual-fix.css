@@ -1,0 +1,38 @@
+/* SENTINEL NTA final cleanup: only the legacy Lab Health card is removed. */
+.sentinel-lab-health-removed { display: none !important; }
+
+/* Keep About branding fully visible rather than oversized/cropped. */
+.logo-big,
+.about-hero .logo-big,
+#page-about .logo-big,
+#about .logo-big {
+  display: block !important;
+  width: min(100%, 560px) !important;
+  max-width: 560px !important;
+  height: auto !important;
+  max-height: 172px !important;
+  aspect-ratio: 1500 / 458 !important;
+  margin: 0 auto 22px !important;
+  background-size: contain !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.about-hero,
+#page-about .about-hero,
+#about .about-hero {
+  overflow: hidden !important;
+}
+
+.about-hero img,
+#page-about .about-hero img,
+#about .about-hero img {
+  display: block !important;
+  width: min(100%, 620px) !important;
+  max-width: 100% !important;
+  height: auto !important;
+  max-height: 190px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  margin: 0 auto 22px !important;
+}

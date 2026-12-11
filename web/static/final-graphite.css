@@ -1,0 +1,211 @@
+/* SENTINEL NTA — Graphite / Ivory / Orange final visual layer */
+:root {
+  --bg:#F2F2EF !important;
+  --surface:#FFFFFF !important;
+  --surface-2:#F8F8F5 !important;
+  --surface-3:#ECECE7 !important;
+  --line:#DEDED8 !important;
+  --line-2:#CFCFC7 !important;
+  --ink:#191A18 !important;
+  --body:#454741 !important;
+  --muted:#777970 !important;
+  --accent:#D97724 !important;
+  --accent-h:#B95E16 !important;
+  --accent-soft:#FFF1E4 !important;
+  --accent-line:#F1C59F !important;
+  --accent-ink:#FFFFFF !important;
+  --side:#171816 !important;
+  --side-bg:#171816 !important;
+  --side-ink:#F5F4EF !important;
+  --side-muted:#A7A79E !important;
+  --side-hover:#282923 !important;
+  --side-active:#34332B !important;
+  --side-line:#3B3B33 !important;
+  --side-accent:#F09A4A !important;
+  --ok:#27845B !important;
+  --ok-soft:#E8F4EC !important;
+  --warn:#B87524 !important;
+  --warn-soft:#FFF3DF !important;
+  --bad:#C34D46 !important;
+  --bad-soft:#FBEAE7 !important;
+  --crit:#A83242 !important;
+  --crit-soft:#F9E7E9 !important;
+  --c1:#D97724 !important;
+  --c2:#565A53 !important;
+  --c3:#9A795B !important;
+  --c4:#B87524 !important;
+  --c5:#C34D46 !important;
+  --c6:#27845B !important;
+  --shadow:0 2px 8px rgba(20,20,17,.055),0 8px 22px rgba(20,20,17,.035) !important;
+  --shadow-h:0 12px 28px rgba(20,20,17,.11) !important;
+  color-scheme:light;
+}
+
+html,body { background:#F2F2EF !important; color:#191A18 !important; }
+body { font-family:Inter,system-ui,sans-serif !important; }
+.app,.main,.content,#content,#view,.view,.sentinel-page,.sentinel-page-content,
+#sentinelPages { background:#F2F2EF !important; color:#191A18 !important; }
+
+/* Sidebar: charcoal, not blue */
+.sidebar,#sidebar,aside.sidebar {
+  background:#171816 !important; color:#F5F4EF !important;
+  border-color:#363730 !important; box-shadow:8px 0 24px rgba(0,0,0,.06) !important;
+}
+.brand-lockup,.brand { color:#F5F4EF !important; }
+.brand-text,.brand-text b,.brand-text i { color:#F5F4EF !important; }
+.sidebar .nav-item,.nav-item { color:#C8C8BF !important; }
+.sidebar .nav-item:hover,.nav-item:hover {
+  background:#292A24 !important; border-color:#4B4B40 !important; color:#FFFFFF !important;
+}
+.sidebar .nav-item.active,.nav-item.active {
+  background:#3A3026 !important; border-color:#925A2E !important;
+  color:#FFFFFF !important; box-shadow:inset 3px 0 #F09A4A !important;
+}
+.nav-icon,.sidebar .nav-icon { color:#E6A66D !important; }
+.nav-group-heading a,.nav-group-title { color:#999A90 !important; }
+.nav-group-heading button { color:#D4D1C7 !important; }
+.sidebar-toggle,.collapse-btn {
+  background:#252620 !important; color:#F0EEE7 !important;
+  border:1px solid #45463D !important;
+}
+.sidebar-toggle:hover,.collapse-btn:hover { background:#34352D !important; border-color:#D97724 !important; }
+.lab-card,.side-foot .lab-card { background:#22231E !important; border-color:#414239 !important; }
+
+/* Minimal top bar and page header */
+.topbar,header.topbar {
+  height:62px !important; min-height:62px !important; padding:0 26px !important;
+  background:rgba(255,255,255,.96) !important; color:#191A18 !important;
+  border-bottom:1px solid #DEDED8 !important; box-shadow:0 2px 10px rgba(0,0,0,.025) !important;
+  backdrop-filter:blur(14px);
+}
+.crumb,.breadcrumb,.app-breadcrumb { color:#777970 !important; }
+.crumb strong,.breadcrumb strong,.app-breadcrumb strong { color:#292A25 !important; }
+.pill,.live-status { background:#EAF3EC !important; color:#28754E !important; border-color:#D1E4D5 !important; }
+.app-page-header,.page-header {
+  min-height:0 !important; padding:8px 0 17px !important; margin:0 0 20px !important;
+  background:transparent !important; border-bottom:1px solid #DEDED8 !important;
+  box-shadow:none !important;
+}
+.app-page-header h1,.page-header h1,.app-page-header h2 {
+  color:#191A18 !important; font-size:27px !important; font-weight:700 !important;
+  letter-spacing:-.65px !important; margin:7px 0 4px !important;
+}
+.app-page-header p,.page-header p { color:#777970 !important; font-size:12px !important; }
+.workspace-tag { display:none !important; }
+.app-page-actions { gap:8px !important; }
+.parent-link { color:#4D4E47 !important; background:#FFFFFF !important; border:1px solid #DEDED8 !important; }
+
+/* Light content cards and restrained depth */
+.card,.panel,.metric-card,.chart-box,.report-card,.host-card,
+.incident-create-panel,.incident-queue-panel,.incident-details-panel,
+.workspace-landing,.about-card,.incident-description {
+  background:#FFFFFF !important; color:#191A18 !important;
+  border:1px solid #E1E1DB !important; border-radius:11px !important;
+  box-shadow:0 3px 13px rgba(20,20,17,.045) !important;
+}
+.card:hover,.panel:hover,.metric-card:hover,.report-card:hover {
+  border-color:#D7B08E !important; box-shadow:0 10px 25px rgba(20,20,17,.075) !important;
+}
+h1,h2,h3,h4,.card h2,.card h3,.panel h2,.panel h3,
+.section-heading h2,.panel-heading h2 { color:#191A18 !important; }
+p,.card p,.panel p,.about-card p { color:#55574F; }
+.muted,small,.muted-text { color:#777970 !important; }
+.metric-card h2,.metric-value,.kpi-value { color:#C86B21 !important; }
+.eyebrow,.landing-kicker { color:#B96827 !important; }
+
+/* All important interactive controls: orange/charcoal */
+.btn.primary,.run-button,.create-incident-button,.packet-load-button,
+.app-action-button,.create-case-from-alert {
+  background:#D97724 !important; color:#FFFFFF !important;
+  border:1px solid #C46B20 !important; border-radius:7px !important;
+  box-shadow:none !important;
+}
+.btn.primary:hover,.run-button:hover,.create-incident-button:hover,
+.packet-load-button:hover,.app-action-button:hover,.create-case-from-alert:hover {
+  background:#B95E16 !important; transform:translateY(-1px);
+}
+.btn,.secondary-button,.parent-link,.view-button,.download-button {
+  color:#34352F !important; background:#FFFFFF !important;
+  border:1px solid #D9D9D2 !important; border-radius:7px !important;
+}
+.btn:hover,.secondary-button:hover,.view-button:hover,.download-button:hover {
+  background:#F5F3EF !important; border-color:#D7A77F !important; color:#A85417 !important;
+}
+input,select,textarea,.incident-input,.search-btn,.search-row,
+.packet-control select {
+  color:#24251F !important; background:#FFFFFF !important;
+  border-color:#D8D8D1 !important;
+}
+input:focus,select:focus,textarea:focus,.incident-input:focus {
+  border-color:#D97724 !important; box-shadow:0 0 0 3px rgba(217,119,36,.12) !important;
+}
+
+/* Network diagrams: warm white canvas, graphite links, orange highlights */
+.topology-network,.interactive-map,.topo,.network-map {
+  background-color:#FAFAF7 !important;
+  background-image:linear-gradient(#2020180A 1px,transparent 1px),linear-gradient(90deg,#2020180A 1px,transparent 1px) !important;
+  border:1px solid #E0E0D9 !important;
+}
+.map-node,.node .box { fill:#FFFFFF !important; background:#FFFFFF !important; stroke:#D7D7CF !important; }
+.connection-path,.link,.flow { stroke:#9A9A8F !important; }
+.connection-path.orange-flow,.flow { stroke:#D97724 !important; }
+.traffic-particle,.pkt { fill:#D97724 !important; }
+.map-node-ip,.detail-property strong,.detail-main strong { color:#9A571F !important; }
+
+/* Tables, packet explorer and code surfaces */
+thead th,.packet-table th,th { background:#F0F0EB !important; color:#42433D !important; }
+td,.packet-table td { color:#41423C !important; border-color:#E5E5DF !important; }
+tbody tr:hover { background:#F8F4EE !important; }
+.console,pre,.terminal,.execution-output {
+  color:#E8E7DF !important; background:#20211D !important;
+  border:1px solid #3E3F37 !important; border-radius:9px !important;
+}
+
+/* Full, uncropped SENTINEL wordmark on About and splash */
+.logo-big {
+  display:block !important; width:min(100%,620px) !important;
+  max-width:100% !important; height:auto !important; aspect-ratio:1500 / 500 !important;
+  margin:0 auto 18px !important;
+  background:transparent url('/static/icons/sentinel-nta-logo.png') center center / contain no-repeat !important;
+  -webkit-mask:none !important; mask:none !important;
+}
+.sentinel-full-logo,.sentinel-about-logo {
+  display:block !important; width:min(100%,620px) !important; max-width:100% !important;
+  height:auto !important; max-height:210px !important; object-fit:contain !important;
+  object-position:center !important; margin:0 auto 20px !important;
+}
+.about-hero {
+  min-height:0 !important; padding:30px !important; overflow:hidden !important;
+  background:#FFFFFF !important; background-image:none !important;
+  border:1px solid #E1E1DB !important; border-radius:12px !important;
+  box-shadow:0 3px 13px rgba(20,20,17,.045) !important;
+}
+.about-hero::before,.about-hero::after { display:none !important; background:none !important; }
+.about-hero .about-logo { display:none !important; }
+.about-hero h2 { color:#191A18 !important; font-size:29px !important; }
+.about-hero h2 span { color:#D97724 !important; }
+.about-hero p { color:#55574F !important; }
+#splash {
+  background:#171816 !important; background-image:none !important;
+}
+.splash-logo {
+  width:min(82vw,620px) !important; max-width:100% !important;
+  aspect-ratio:1500 / 500 !important; height:auto !important;
+  background:transparent url('/static/icons/sentinel-nta-logo.png') center / contain no-repeat !important;
+  -webkit-mask:none !important; mask:none !important;
+}
+
+/* Footer, dialogs, theme menu */
+.app-footer,footer.app-footer { color:#777970 !important; border-color:#DEDED8 !important; background:transparent !important; }
+.nta-theme-btn,.theme button { color:#3B3C35 !important; background:#FFFFFF !important; border-color:#DADAD3 !important; }
+.nta-theme-menu,.palette .box { background:#FFFFFF !important; color:#191A18 !important; border-color:#DEDED8 !important; }
+.toast,.sentinel-toast { background:#FFFFFF !important; color:#191A18 !important; border-color:#DADAD3 !important; }
+.sev.high,.incident-severity.high { color:#A34737 !important; background:#FBEAE4 !important; }
+.sev.medium,.incident-severity.medium { color:#96601F !important; background:#FFF2DF !important; }
+.sev.low,.incident-severity.low { color:#28734F !important; background:#E7F3EB !important; }
+
+@media(max-width:850px) {
+  .app-page-header { align-items:flex-start !important; flex-direction:column !important; }
+  .app-page-actions { justify-content:flex-start !important; }
+  .content { padding:19px 16px !important; }
+}
