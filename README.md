@@ -151,6 +151,7 @@ Enjoying SENTINEL NTA? Your support helps me continue building open-source cyber
     <img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" height="60">
   </a>
 </p>
+
 ## Author
 
 **Shiva Sai**
